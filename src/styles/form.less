@@ -1,0 +1,202 @@
+// ============================================================
+// 项目通用表单样式
+// 提供表单相关的公用 class 样式，减少重复代码
+// ============================================================
+
+@import './mixins.less';
+
+// ============================================================
+// 表单容器样式
+// ============================================================
+
+// 表单基础样式
+.form-common {
+  :deep(.el-form-item) {
+    .form-item-common();
+  }
+
+  :deep(.el-form-item__label) {
+    .form-label-common();
+  }
+
+  :deep(.el-form-item__content) {
+    .form-content-common();
+  }
+
+  :deep(.el-input),
+  :deep(.el-select),
+  :deep(.el-date-editor),
+  :deep(.el-input-number) {
+    width: 100%;
+  }
+
+  :deep(.el-input__wrapper),
+  :deep(.el-select__wrapper) {
+    .form-input-wrapper-common();
+  }
+
+  :deep(.el-date-editor.el-input) {
+    height: max(var(--app-control-input-min-height-px), var(--app-control-input-height));
+
+    .el-input__wrapper {
+      height: 100%;
+    }
+  }
+}
+
+// 表单 - 标签在左侧的变体
+.form-label-left {
+  :deep(.el-form-item__label) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: auto;
+  }
+}
+
+// ============================================================
+// 表单输入字段特殊处理
+// ============================================================
+
+// 输入框图标尺寸调整
+.form-input-icon {
+  :deep(.el-input__prefix),
+  :deep(.el-input__suffix) {
+    font-size: var(--app-control-input-icon-size);
+
+    .el-icon,
+    svg {
+      width: 1em;
+      height: 1em;
+      font-size: var(--app-control-input-icon-size);
+    }
+  }
+}
+
+// 日期选择框特殊样式
+.form-date-picker {
+  :deep(.el-date-editor) {
+    --el-date-editor-width: 100%;
+  }
+}
+
+// ============================================================
+// 表单验证提示
+// ============================================================
+
+// 字段提示文本
+.form-field-hint {
+  margin-top: calc(4 * 100vh / var(--design-h));
+  font-size: max(12px, calc(12 * 100vw / var(--design-w)));
+  color: var(--el-color-warning);
+  line-height: 1.4;
+}
+
+// 表单错误提示
+.form-error {
+  :deep(.el-form-item__error) {
+    font-size: calc(12 * 100vw / var(--design-w));
+    line-height: 1.4;
+    color: var(--el-color-danger);
+  }
+}
+
+// ============================================================
+// 表单只读样式
+// ============================================================
+
+// 只读字段容器
+.form-readonly {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(var(--app-control-input-min-height-px), var(--app-control-input-height));
+  font-size: var(--app-control-input-font-size);
+  color: var(--app-list-table-body-text-color, #333333);
+}
+
+// ============================================================
+// 表单布局 - 嵌套卡片表单
+// ============================================================
+
+// 卡片表单（带背景和边框）
+.form-card {
+  padding: calc(14 * 100vh / var(--design-h)) calc(16 * 100vw / var(--design-w));
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: calc(8 * 100vw / var(--design-w));
+  box-sizing: border-box;
+
+  :deep(.el-form-item) {
+    align-items: flex-start;
+    margin-bottom: 0;
+    padding: calc(10 * 100vh / var(--design-h)) 0;
+    border-bottom: 1px solid rgba(219, 237, 247, 0.95);
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  :deep(.el-form-item__label) {
+    height: auto;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #666666;
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+// ============================================================
+// 表单行内布局
+// ============================================================
+
+// 表单行内布局容器
+.form-row {
+  display: flex;
+  gap: calc(16 * 100vw / var(--design-w));
+  flex-wrap: wrap;
+
+  .el-form-item {
+    flex: 1;
+    min-width: calc(280 * 100vw / var(--design-w));
+  }
+}
+
+// ============================================================
+// 表单底部操作区
+// ============================================================
+
+// 表单底部操作按钮容器
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(12 * 100vw / var(--design-w));
+  padding: calc(10 * 100vh / var(--design-h)) calc(14 * 100vw / var(--design-w));
+  border-top: 1px solid var(--top-tool-border-color, #cbe3ff);
+  background: #fafbfc;
+
+  :deep(.el-button) {
+    .btn-common();
+    margin: 0;
+  }
+}
+
+// ============================================================
+// 表单特殊用途类
+// ============================================================
+
+// 过滤表单 - 通常较窄，用于页面顶部
+.form-filter {
+  max-width: calc(560 * 100vw / var(--design-w));
+}
+
+// 抽屉表单 - 用于弹出式编辑
+.form-drawer {
+  width: 100%;
+}
+
+// 对话框表单 - 用于模态框
+.form-dialog {
+  width: 100%;
+}

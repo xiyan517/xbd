@@ -1,0 +1,92 @@
+.db-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: calc(2 * 100vh / var(--design-h)) calc(2 * 100vw / var(--design-w));
+  border: 1px solid #e4e7ed;
+  border-radius: calc(4 * 100vw / var(--design-w));
+  background: #fff;
+  overflow: hidden;
+}
+
+.db-tabs--main {
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.db-tabs--main .db-tab {
+  flex: 0 1 auto;
+  min-width: calc(120 * 100vw / var(--design-w));
+  max-width: calc(200 * 100vw / var(--design-w));
+}
+
+.db-tabs--sub {
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.db-tabs--sub .db-tab {
+  flex: 0 1 auto;
+  min-width: calc(100 * 100vw / var(--design-w));
+  max-width: calc(220 * 100vw / var(--design-w));
+}
+
+.db-tab {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(var(--app-filter-control-min-height-px), var(--app-filter-control-height));
+  padding: var(--app-control-btn-padding-y) calc(16 * 100vw / var(--design-w));
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: max(13px, var(--app-filter-control-font-size));
+  font-weight: 400;
+  line-height: 1.4;
+  color: #909399;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+
+  &:hover:not(.db-tab--active) {
+    color: #606266;
+  }
+}
+
+.db-tab--active {
+  background: #e8f4ff;
+  color: #1890ff;
+  font-weight: 500;
+
+  &:first-child {
+    border-radius: calc(3 * 100vw / var(--design-w)) 0 0 calc(3 * 100vw / var(--design-w));
+  }
+
+  &:last-child {
+    border-radius: 0 calc(3 * 100vw / var(--design-w)) calc(3 * 100vw / var(--design-w)) 0;
+  }
+}
+
+.db-tab__label {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * 100vw / var(--design-w));
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  .el-icon {
+    flex-shrink: 0;
+    font-size: calc(16 * 100vw / var(--design-w));
+  }
+}

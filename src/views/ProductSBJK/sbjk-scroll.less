@@ -1,0 +1,22 @@
+/** 设备健康模块统一纵向滚动条 */
+.sbjk-scroll-y() {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(24, 144, 255, 0.32) transparent;
+
+  &::-webkit-scrollbar {
+    width: calc(6 * 100vw / var(--design-w));
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(24, 144, 255, 0.22);
+    border-radius: calc(4 * 100vw / var(--design-w));
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(24, 144, 255, 0.42);
+  }
+}

@@ -1,0 +1,55 @@
+// Element Plus el-table 主题样式
+// 使用 CSS 变量（由 appStore.setCssVarTheme 动态注入），确保跟随主题变化
+
+// 表格外层背景尽量透明，跟随页面背景
+.el-table {
+  // 页面整体背景
+  background-color: transparent;
+
+  .el-table__header-wrapper,
+  .el-table__footer-wrapper {
+    .el-table__cell {
+      // 表头背景使用菜单背景色，文字使用菜单文字色
+      background-color: var(--left-menu-bg-color, #cbe3ff);
+      color: var(--left-menu-text-color, #333333);
+      border-bottom: 1px solid var(--top-tool-border-color, #cbe3ff);
+    }
+  }
+
+  .el-table__body-wrapper {
+    .el-table__row {
+      .el-table__cell {
+        // 表体背景跟随内容区域背景色，默认略带透明，适配深色/浅色
+        background-color: color-mix(
+          in srgb,
+          var(--app-content-bg-color, #020b1b) 85%,
+          transparent
+        );
+        border-bottom: 1px solid var(--top-tool-border-color, #e6f7ff);
+        color: var(--top-header-text-color, #e6f7ff);
+      }
+
+      &.current-row > .el-table__cell {
+        background-color: color-mix(in srgb, var(--el-color-primary) 20%, transparent);
+      }
+
+      &:hover > .el-table__cell {
+        background-color: color-mix(in srgb, var(--el-color-primary) 12%, transparent);
+      }
+    }
+  }
+
+  // 表头排序图标、操作列图标使用主题主色
+  .caret-wrapper,
+  .sort-caret,
+  .el-table__column-filter-trigger {
+    color: var(--el-color-primary);
+  }
+
+  // 单元格内链接 / 操作按钮
+  .el-button--text,
+  a {
+    color: var(--el-color-primary);
+  }
+}
+

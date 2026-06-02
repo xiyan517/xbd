@@ -1,0 +1,278 @@
+// ============================================================
+// 项目通用按钮样式
+// 提供按钮相关的公用 class 样式
+// ============================================================
+
+@import './mixins.less';
+
+// ============================================================
+// 通用按钮样式
+// ============================================================
+
+// 应用控制按钮 - 统一的按钮样式
+.btn-control {
+  :deep(.el-button) {
+    .btn-common();
+  }
+}
+
+// ============================================================
+// 按钮变体
+// ============================================================
+
+// 主按钮 - 带背景和颜色
+.btn-primary {
+  :deep(.el-button--primary) {
+    background-color: var(--el-color-primary);
+    border-color: var(--el-color-primary);
+    color: #fff;
+
+    &:hover,
+    &:focus {
+      background-color: color-mix(in srgb, var(--el-color-primary) 85%, #000);
+      border-color: color-mix(in srgb, var(--el-color-primary) 85%, #000);
+    }
+  }
+}
+
+// 次要按钮 - 默认样式
+.btn-secondary {
+  :deep(.el-button) {
+    &:not(.el-button--primary) {
+      border-radius: calc(40 * 100vw / var(--design-w));
+    }
+  }
+}
+
+// 文本按钮 - 无背景
+.btn-text {
+  :deep(.el-button.is-text) {
+    padding: 0;
+    height: auto;
+
+    &:hover,
+    &:focus {
+      background-color: transparent !important;
+    }
+  }
+}
+
+// ============================================================
+// 特殊按钮类型
+// ============================================================
+
+// 方形图标按钮 - 用于工具栏、列表操作
+.btn-icon {
+  .btn-icon-square();
+}
+
+// 圆形图标按钮
+.btn-icon-circle {
+  border-radius: 50% !important;
+  .btn-icon-square();
+}
+
+// 工具按钮组
+.btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * 100vw / var(--design-w));
+
+  :deep(.el-button) {
+    .btn-common();
+  }
+}
+
+// ============================================================
+// 按钮颜色主题 - 用于工具栏按钮
+// ============================================================
+
+// 成功状态按钮
+.btn-success {
+  :deep(.el-button.is-text) {
+    color: var(--el-color-success);
+
+    &:hover,
+    &:focus {
+      color: color-mix(in srgb, var(--el-color-success) 85%, #000);
+    }
+  }
+}
+
+// 警告状态按钮
+.btn-warning {
+  :deep(.el-button.is-text) {
+    color: var(--el-color-warning);
+
+    &:hover,
+    &:focus {
+      color: color-mix(in srgb, var(--el-color-warning) 85%, #000);
+    }
+  }
+}
+
+// 信息状态按钮
+.btn-info {
+  :deep(.el-button.is-text) {
+    color: var(--el-color-info);
+
+    &:hover,
+    &:focus {
+      color: color-mix(in srgb, var(--el-color-info) 85%, #000);
+    }
+  }
+}
+
+// 危险状态按钮
+.btn-danger {
+  :deep(.el-button.is-text) {
+    color: var(--el-color-danger);
+
+    &:hover,
+    &:focus {
+      color: color-mix(in srgb, var(--el-color-danger) 85%, #000);
+    }
+  }
+}
+
+// ============================================================
+// 彩色背景按钮 - 用于特殊操作
+// ============================================================
+
+// 蓝色背景按钮
+.btn-bg-primary {
+  background: #f0f7fc;
+  border-color: #9ecae8;
+  color: #0a5c8e;
+
+  &:hover,
+  &:focus {
+    background: #e3f2fb;
+    border-color: #6eb5e0;
+    color: #085a82;
+  }
+}
+
+// 黄色背景按钮
+.btn-bg-warning {
+  background: #fff8eb;
+  border-color: #f0c36d;
+  color: #c77c00;
+
+  &:hover,
+  &:focus {
+    background: #fff1d6;
+    border-color: #e6a82a;
+    color: #a65f00;
+  }
+}
+
+// 绿色背景按钮
+.btn-bg-success {
+  background: #edf9f0;
+  border-color: #8fd4a0;
+  color: #2e7d32;
+
+  &:hover,
+  &:focus {
+    background: #d7f0e4;
+    border-color: #66c7a0;
+    color: #1d5e1f;
+  }
+}
+
+// ============================================================
+// 按钮大小调整
+// ============================================================
+
+// 小型按钮
+.btn-small {
+  :deep(.el-button) {
+    --el-button-size: 28px;
+    min-height: 28px !important;
+    padding: calc(4 * 100vh / var(--design-h)) calc(8 * 100vw / var(--design-w)) !important;
+    font-size: calc(12 * 100vw / var(--design-w));
+  }
+}
+
+// 大型按钮
+.btn-large {
+  :deep(.el-button) {
+    --el-button-size: 44px;
+    min-height: 44px !important;
+    padding: calc(10 * 100vh / var(--design-h)) calc(20 * 100vw / var(--design-w)) !important;
+    font-size: calc(14 * 100vw / var(--design-w));
+  }
+}
+
+// ============================================================
+// 按钮加载状态
+// ============================================================
+
+// 加载按钮
+.btn-loading {
+  :deep(.el-button.is-loading) {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================================
+// 按钮禁用状态
+// ============================================================
+
+// 禁用按钮
+.btn-disabled {
+  :deep(.el-button[disabled]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================================
+// 浮动操作按钮 (FAB)
+// ============================================================
+
+// 浮动操作按钮容器
+.fab {
+  position: fixed;
+  bottom: calc(20 * 100vh / var(--design-h));
+  right: calc(20 * 100vw / var(--design-w));
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * 100vw / var(--design-w));
+  z-index: 99;
+
+  .el-button {
+    .btn-icon-square();
+  }
+}
+
+// ============================================================
+// 按钮文字对齐
+// ============================================================
+
+// 按钮内容左对齐
+.btn-left {
+  justify-content: flex-start;
+}
+
+// 按钮内容右对齐
+.btn-right {
+  justify-content: flex-end;
+}
+
+// ============================================================
+// 按钮与图标的间距
+// ============================================================
+
+// 按钮内的间距
+.btn-with-spacing {
+  :deep(.el-icon) {
+    margin-right: calc(4 * 100vw / var(--design-w));
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}

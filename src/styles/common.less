@@ -1,0 +1,529 @@
+// ============================================================
+// 项目通用样式 - 其他常用样式
+// 包含布局、间距、颜色等通用样式类
+// ============================================================
+
+@import './mixins.less';
+
+// ============================================================
+// 鍏ㄥ眬婊氬姩鏉?
+// ============================================================
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--app-scrollbar-thumb-color) var(--app-scrollbar-track-color);
+}
+
+*::-webkit-scrollbar {
+  width: var(--app-scrollbar-size);
+  height: var(--app-scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--app-scrollbar-track-color);
+  border-radius: var(--app-scrollbar-radius);
+}
+
+*::-webkit-scrollbar-thumb {
+  min-width: 32px;
+  min-height: 32px;
+  background-color: var(--app-scrollbar-thumb-color);
+  background-clip: content-box;
+  border: 2px solid transparent;
+  border-radius: var(--app-scrollbar-radius);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--app-scrollbar-thumb-hover-color);
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background-color: var(--app-scrollbar-thumb-active-color);
+}
+
+.el-scrollbar__bar {
+  &.is-vertical {
+    width: var(--app-scrollbar-size);
+    right: 2px;
+  }
+
+  &.is-horizontal {
+    height: var(--app-scrollbar-size);
+    bottom: 2px;
+  }
+}
+
+.el-scrollbar__thumb {
+  background-color: var(--app-scrollbar-thumb-color);
+  border-radius: var(--app-scrollbar-radius);
+
+  &:hover {
+    background-color: var(--app-scrollbar-thumb-hover-color);
+  }
+}
+
+// ============================================================
+// 布局相关
+// ============================================================
+
+// 页面容器
+.page-container {
+  min-height: calc(100vh - 120px);
+  padding: calc(20 * 100vh / var(--design-h)) calc(16 * 100vw / var(--design-w)) calc(28 * 100vh / var(--design-h));
+  background: #eef2f5;
+  margin: calc(-12 * 100vh / var(--design-h)) calc(-16 * 100vw / var(--design-w)) calc(-20 * 100vh / var(--design-h));
+}
+
+// 弹性盒布局 - 行
+.flex-row {
+  .flex-gap(calc(16 * 100vw / var(--design-w)));
+  flex-direction: row;
+}
+
+// 弹性盒布局 - 列
+.flex-column {
+  .flex-gap(calc(16 * 100vw / var(--design-w)));
+  flex-direction: column;
+}
+
+// 垂直居中
+.v-center {
+  display: flex;
+  align-items: center;
+}
+
+// 水平居中
+.h-center {
+  display: flex;
+  justify-content: center;
+}
+
+// 完全居中
+.center {
+  .center-flex();
+}
+
+// ============================================================
+// 间距工具类 - 间距值
+// ============================================================
+
+// 外间距
+.m-xs {
+  margin: calc(4 * 100vw / var(--design-w));
+}
+
+.m-sm {
+  margin: calc(8 * 100vw / var(--design-w));
+}
+
+.m-md {
+  margin: calc(12 * 100vw / var(--design-w));
+}
+
+.m-lg {
+  margin: calc(16 * 100vw / var(--design-w));
+}
+
+.m-xl {
+  margin: calc(20 * 100vw / var(--design-w));
+}
+
+// 内间距
+.p-xs {
+  padding: calc(4 * 100vw / var(--design-w));
+}
+
+.p-sm {
+  padding: calc(8 * 100vw / var(--design-w));
+}
+
+.p-md {
+  padding: calc(12 * 100vw / var(--design-w));
+}
+
+.p-lg {
+  padding: calc(16 * 100vw / var(--design-w));
+}
+
+.p-xl {
+  padding: calc(20 * 100vw / var(--design-w));
+}
+
+// 下边距
+.mb-xs {
+  margin-bottom: calc(4 * 100vh / var(--design-h));
+}
+
+.mb-sm {
+  margin-bottom: calc(8 * 100vh / var(--design-h));
+}
+
+.mb-md {
+  margin-bottom: calc(12 * 100vh / var(--design-h));
+}
+
+.mb-lg {
+  margin-bottom: calc(16 * 100vh / var(--design-h));
+}
+
+.mb-xl {
+  margin-bottom: calc(20 * 100vh / var(--design-h));
+}
+
+// ============================================================
+// 背景与颜色
+// ============================================================
+
+// 页面背景
+.bg-page {
+  background: #eef2f5;
+}
+
+// 卡片背景
+.bg-card {
+  background: #fff;
+}
+
+// 浅背景
+.bg-light {
+  background: #f5f8fc;
+}
+
+// 深背景
+.bg-dark {
+  background: #020b1b;
+}
+
+// 透明背景
+.bg-transparent {
+  background: transparent;
+}
+
+// 文本颜色 - 主色
+.text-primary {
+  color: var(--el-color-primary);
+}
+
+// 文本颜色 - 次要
+.text-secondary {
+  color: #666666;
+}
+
+// 文本颜色 - 辅助
+.text-muted {
+  color: #999999;
+}
+
+// 文本颜色 - 成功
+.text-success {
+  color: var(--el-color-success);
+}
+
+// 文本颜色 - 警告
+.text-warning {
+  color: var(--el-color-warning);
+}
+
+// 文本颜色 - 危险
+.text-danger {
+  color: var(--el-color-danger);
+}
+
+// 文本颜色 - 信息
+.text-info {
+  color: var(--el-color-info);
+}
+
+// ============================================================
+// 文本相关
+// ============================================================
+
+// 文本截断 - 单行
+.text-ellipsis {
+  .text-truncate();
+}
+
+// 文本截断 - 多行
+.text-ellipsis-2 {
+  .text-truncate-multi(2);
+}
+
+.text-ellipsis-3 {
+  .text-truncate-multi(3);
+}
+
+// 文本对齐
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+// 文本粗细
+.font-weight-light {
+  font-weight: 300;
+}
+
+.font-weight-normal {
+  font-weight: 400;
+}
+
+.font-weight-medium {
+  font-weight: 500;
+}
+
+.font-weight-bold {
+  font-weight: 700;
+}
+
+// 字体大小
+.font-size-xs {
+  font-size: calc(12 * 100vw / var(--design-w));
+}
+
+.font-size-sm {
+  font-size: calc(13 * 100vw / var(--design-w));
+}
+
+.font-size-md {
+  font-size: calc(14 * 100vw / var(--design-w));
+}
+
+.font-size-lg {
+  font-size: calc(16 * 100vw / var(--design-w));
+}
+
+// ============================================================
+// 卡片组件
+// ============================================================
+
+// 卡片基础样式
+.card {
+  background: #fff;
+  border-radius: calc(28 * 100vw / var(--design-w));
+  padding: calc(20 * 100vh / var(--design-h)) calc(24 * 100vw / var(--design-w));
+  margin-bottom: calc(20 * 100vh / var(--design-h));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+// 卡片标题
+.card-title {
+  font-size: calc(1.15 * 100vw / var(--design-w));
+  font-weight: 600;
+  margin-bottom: calc(16 * 100vh / var(--design-h));
+  padding-left: calc(14 * 100vw / var(--design-w));
+  border-left: 5px solid #0a5c8e;
+  color: #1f3b4c;
+}
+
+// 卡片头部
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: calc(12 * 100vh / var(--design-h));
+  border-bottom: 1px solid #e6f7ff;
+  margin-bottom: calc(16 * 100vh / var(--design-h));
+}
+
+// 卡片体
+.card-body {
+  padding: calc(12 * 100vh / var(--design-h)) 0;
+}
+
+// 卡片底部
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(12 * 100vw / var(--design-w));
+  padding-top: calc(12 * 100vh / var(--design-h));
+  border-top: 1px solid #e6f7ff;
+  margin-top: calc(16 * 100vh / var(--design-h));
+}
+
+// ============================================================
+// 网格布局
+// ============================================================
+
+// KPI 指标网格
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: calc(14 * 100vw / var(--design-w));
+}
+
+// KPI 项
+.kpi-item {
+  background: #f9fdfe;
+  border: 1px solid #e2f0f5;
+  border-radius: calc(32 * 100vw / var(--design-w));
+  padding: calc(14 * 100vh / var(--design-h)) calc(16 * 100vw / var(--design-w));
+  text-align: center;
+}
+
+// KPI 项 - 警告
+.kpi-item--warning {
+  border-left: 4px solid #f4a261;
+  text-align: left;
+}
+
+// ============================================================
+// 表格相关
+// ============================================================
+
+// 表格容器
+.table-container {
+  width: 100%;
+  border-radius: calc(8 * 100vw / var(--design-w));
+  overflow: hidden;
+}
+
+// 表格 - 无背景
+.table-transparent {
+  :deep(.el-table) {
+    background-color: transparent;
+  }
+}
+
+// 表格 - 带边框
+.table-bordered {
+  :deep(.el-table) {
+    border: 1px solid var(--el-border-color-lighter);
+  }
+}
+
+// ============================================================
+// 标签与徽章
+// ============================================================
+
+// 标签基础
+.tag {
+  display: inline-block;
+  padding: calc(4 * 100vh / var(--design-h)) calc(8 * 100vw / var(--design-w));
+  border-radius: calc(12 * 100vw / var(--design-w));
+  font-size: calc(12 * 100vw / var(--design-w));
+  white-space: nowrap;
+}
+
+// 标签 - 主色
+.tag-primary {
+  background: color-mix(in srgb, var(--el-color-primary) 10%, transparent);
+  color: var(--el-color-primary);
+}
+
+// 标签 - 成功
+.tag-success {
+  background: color-mix(in srgb, var(--el-color-success) 10%, transparent);
+  color: var(--el-color-success);
+}
+
+// 标签 - 警告
+.tag-warning {
+  background: color-mix(in srgb, var(--el-color-warning) 10%, transparent);
+  color: var(--el-color-warning);
+}
+
+// 标签 - 危险
+.tag-danger {
+  background: color-mix(in srgb, var(--el-color-danger) 10%, transparent);
+  color: var(--el-color-danger);
+}
+
+// ============================================================
+// 分割线
+// ============================================================
+
+// 水平分割线
+.divider {
+  height: 1px;
+  background: var(--el-border-color-lighter);
+  margin: calc(12 * 100vh / var(--design-h)) 0;
+}
+
+// ============================================================
+// 阴影工具
+// ============================================================
+
+// 轻阴影
+.shadow-sm {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+// 中等阴影
+.shadow-md {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+// 重阴影
+.shadow-lg {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+// ============================================================
+// 边框半径工具
+// ============================================================
+
+// 小圆角
+.rounded-sm {
+  border-radius: calc(4 * 100vw / var(--design-w));
+}
+
+// 中等圆角
+.rounded-md {
+  border-radius: calc(8 * 100vw / var(--design-w));
+}
+
+// 大圆角
+.rounded-lg {
+  border-radius: calc(16 * 100vw / var(--design-w));
+}
+
+// 完全圆形
+.rounded-full {
+  border-radius: 50%;
+}
+
+// ============================================================
+// 显示/隐藏
+// ============================================================
+
+// 隐藏
+.hidden {
+  display: none !important;
+}
+
+// 显示
+.visible {
+  display: block;
+}
+
+// ============================================================
+// 不可见（保留空间）
+// ============================================================
+
+.invisible {
+  visibility: hidden;
+}
+
+// ============================================================
+// 溢出处理
+// ============================================================
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+.overflow-visible {
+  overflow: visible;
+}

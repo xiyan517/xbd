@@ -1,0 +1,298 @@
+// ============================================================
+// 表格专用样式库
+// 统一管理所有表格相关的混入和类
+// ============================================================
+
+@import './mixins.less';
+@import './element.less';
+
+// ============================================================
+// 表格基础混入
+// ============================================================
+
+// 应用列表表格基础样式（从 TablePage 提取）
+// ============================================================
+// 表格容器类
+// ============================================================
+
+// 标准列表表格容器
+.table-list {
+  .app-list-table();
+}
+
+// 简单表格（最小化样式）
+.table-simple {
+  :deep(.el-table) {
+    background-color: transparent;
+
+    .el-table__header-wrapper .el-table__cell {
+      background-color: transparent;
+      border: none !important;
+      font-weight: 600;
+      color: var(--app-list-table-header-bg);
+    }
+
+    .el-table__body .el-table__cell {
+      background-color: transparent;
+      border: none !important;
+    }
+  }
+}
+
+// ============================================================
+// 表格列相关样式
+// ============================================================
+
+// 表格工具栏列（操作列）
+.table-tool-column {
+  :deep(.el-table__cell) {
+    white-space: nowrap;
+  }
+}
+
+// 表格中的单元格内容对齐
+.table-cell-left {
+  :deep(.el-table__body .el-table__cell.is-left > .cell) {
+    text-align: left;
+  }
+}
+
+.table-cell-center {
+  :deep(.el-table__body .el-table__cell.is-center > .cell) {
+    text-align: center;
+  }
+}
+
+.table-cell-right {
+  :deep(.el-table__body .el-table__cell.is-right > .cell) {
+    text-align: right;
+  }
+}
+
+// ============================================================
+// 表格单元格组件样式
+// ============================================================
+
+// 表格工具栏单元格
+.table-tool-cell {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * 100vw / var(--design-w));
+}
+
+// 表格工具栏按钮
+.table-tool-btn {
+  margin: 0;
+  padding: calc(4 * 100vh / var(--design-h)) calc(8 * 100vw / var(--design-w)) !important;
+  min-width: unset;
+  height: auto;
+  min-height: unset;
+  font-size: calc(13 * 100vw / var(--design-w));
+  line-height: 1.4;
+  vertical-align: middle;
+  box-sizing: border-box;
+
+  .el-icon,
+  span {
+    font-size: calc(13 * 100vw / var(--design-w));
+  }
+
+  .el-icon + span {
+    margin-left: calc(2 * 100vw / var(--design-w));
+  }
+
+  // 按钮状态颜色
+  &--primary {
+    .el-button-text-state(var(--el-color-primary));
+  }
+
+  &--success {
+    .el-button-text-state(var(--el-color-success));
+  }
+
+  &--warning {
+    .el-button-text-state(var(--el-color-warning));
+  }
+
+  &--info {
+    .el-button-text-state(var(--el-color-info));
+  }
+
+  &--danger {
+    .el-button-text-state(var(--el-color-danger));
+  }
+}
+
+// 表格工具栏更多操作
+.table-tool-more {
+  display: inline-flex;
+  vertical-align: middle;
+
+  .el-icon {
+    margin-left: calc(2 * 100vw / var(--design-w));
+    font-size: 0.85em;
+  }
+}
+
+// 表格单元格 Tag 样式
+.table-cell-tag {
+  .table-cell-tag-common();
+}
+
+// 表格单元格 Switch 样式
+.table-cell-switch {
+  .table-cell-switch-common();
+}
+
+// 表格单元格 Slider 样式
+.table-cell-slider {
+  .table-cell-slider-common();
+}
+
+// ============================================================
+// 分页器样式
+// ============================================================
+
+// 标准分页器样式
+.table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: calc(12 * 100vh / var(--design-h)) 0;
+  gap: calc(12 * 100vw / var(--design-w));
+
+  :deep(.el-pagination) {
+    .el-pagination-common(calc(28 * 100vh / var(--design-h)); calc(13 * 100vw / var(--design-w)));
+  }
+}
+
+// ============================================================
+// 表格数据为空的占位符
+// ============================================================
+
+.table-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(200 * 100vh / var(--design-h));
+  color: var(--el-text-color-placeholder);
+  font-size: calc(14 * 100vw / var(--design-w));
+
+  .table-empty-icon {
+    font-size: calc(48 * 100vw / var(--design-w));
+    margin-bottom: calc(12 * 100vh / var(--design-h));
+    opacity: 0.5;
+  }
+
+  .table-empty-text {
+    text-align: center;
+  }
+}
+
+// ============================================================
+// 表格加载状态
+// ============================================================
+
+.table-loading {
+  :deep(.el-loading-mask) {
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+// ============================================================
+// 表格响应式布局
+// ============================================================
+
+// 表格响应式隐藏
+.table-responsive-hide {
+  @media (max-width: 768px) {
+    display: none !important;
+  }
+}
+
+// 表格小屏显示
+.table-responsive-show {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+  }
+}
+
+// ============================================================
+// 表格固定列样式
+// ============================================================
+
+// 表格固定列（左）
+.table-fixed-left {
+  :deep(.el-table__fixed-header-wrapper),
+  :deep(.el-table__fixed-body-wrapper) {
+    z-index: 2;
+  }
+}
+
+// 表格固定列（右）
+.table-fixed-right {
+  :deep(.el-table__fixed-right-header-wrapper),
+  :deep(.el-table__fixed-right-body-wrapper) {
+    z-index: 2;
+  }
+}
+
+// ============================================================
+// 表格特殊行样式
+// ============================================================
+
+// 高亮行
+.table-highlight-row {
+  :deep(.el-table__body tr.highlight-row > .el-table__cell) {
+    background-color: color-mix(in srgb, var(--el-color-primary) 10%, transparent) !important;
+  }
+}
+
+// 禁用行
+.table-disabled-row {
+  :deep(.el-table__body tr.disabled-row > .el-table__cell) {
+    opacity: 0.6;
+    color: var(--el-text-color-disabled);
+  }
+}
+
+// ============================================================
+// 表格展开行样式
+// ============================================================
+
+.table-expand-row {
+  :deep(.el-table__expand-column > .cell) {
+    padding: 0;
+  }
+
+  :deep(.el-table__expand-icon) {
+    width: auto;
+    min-width: calc(24 * 100vw / var(--design-w));
+    height: auto;
+    cursor: pointer;
+    line-height: 1;
+
+    &:after {
+      font-size: calc(14 * 100vw / var(--design-w));
+    }
+  }
+}
+
+// ============================================================
+// 虚拟滚动表格样式
+// ============================================================
+
+.table-virtual {
+  :deep(.el-scrollbar__thumb) {
+    background-color: var(--app-scrollbar-thumb-color);
+
+    &:hover {
+      background-color: var(--app-scrollbar-thumb-hover-color);
+    }
+  }
+}

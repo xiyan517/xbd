@@ -1,0 +1,281 @@
+// ============================================================
+// Popper 弹出层全局样式
+// 包括 Select Dropdown、DatePicker、Dropdown 等所有弹出层
+// 这些样式需要 scoped 为 false，因为弹出层挂载到 body
+// ============================================================
+
+@import './mixins.less';
+@import './element.less';
+
+// ============================================================
+// 通用 Popper 基础样式
+// ============================================================
+
+// 所有 Popper 的基础样式
+.popper-common {
+  border-radius: calc(6 * 100vw / var(--design-w));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: #fff;
+}
+
+// ============================================================
+// Select Popper - 下拉框
+// ============================================================
+
+// 默认的 Select Popper 样式（用于全局 Select 组件）
+.el-select__popper {
+  @extend .popper-common;
+  .el-select-popper-common();
+}
+
+// SearchBox Select Popper
+.v-searchbox-select-popper {
+  @extend .popper-common;
+  .el-select-popper-common();
+}
+
+// DatePicker Select Popper（用于 Select 选项）
+.el-select-popper {
+  .el-select-popper-common();
+}
+
+// ============================================================
+// DatePicker Popper - 日期选择器
+// ============================================================
+
+// 通用日期选择器下拉框样式
+.el-date-picker__popper,
+.el-picker__popper,
+.el-date-picker__editor-wrap {
+  .el-date-picker-popper-common();
+
+  // 日期选择面板
+  .el-date-picker__header {
+    padding: calc(10 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+  }
+
+  // 日期选项
+  .el-date-picker__content {
+    padding: calc(10 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+  }
+
+  // 月份/年份选择器项
+  .el-month-table td,
+  .el-year-table td {
+    height: auto;
+    min-height: calc(40 * 100vh / var(--design-h));
+    font-size: calc(13 * 100vw / var(--design-w));
+    line-height: 1.4;
+  }
+
+  .el-month-table td span,
+  .el-year-table td span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  // 快捷选项
+  .el-picker__shortcuts {
+    padding: 0;
+    border-right: 1px solid var(--el-border-color-lighter);
+  }
+
+  .el-picker__shortcut {
+    padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+    font-size: calc(13 * 100vw / var(--design-w));
+    line-height: 1.4;
+
+    &:hover {
+      background-color: #f5f8fc;
+    }
+
+    &.active {
+      color: var(--el-color-primary);
+      font-weight: 500;
+      background-color: #eef4ff;
+    }
+  }
+
+  // 今天/此周等快速选项
+  .el-picker__buttons {
+    padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+  }
+
+  .el-picker__button {
+    font-size: calc(13 * 100vw / var(--design-w));
+    padding: calc(6 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+    border-radius: var(--app-filter-bar-radius);
+  }
+}
+
+// SearchBox 特定的日期选择器样式
+.v-searchbox-datepicker-popper {
+  .el-date-picker-popper-common();
+}
+
+// ============================================================
+// Dropdown Popper - 下拉菜单
+// ============================================================
+
+// 通用下拉菜单样式
+.el-popper.is-dark {
+  @extend .popper-common;
+
+  .el-dropdown-menu {
+    padding: calc(4 * 100vh / var(--design-h)) 0;
+    background: #fff;
+
+    .el-dropdown-menu__item {
+      font-size: calc(13 * 100vw / var(--design-w));
+      height: auto;
+      line-height: 1.4;
+      padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+      color: #333333;
+
+      &:hover {
+        background-color: #f5f8fc;
+        color: var(--el-color-primary);
+      }
+
+      &.is-disabled {
+        color: #c0c4cc;
+        cursor: not-allowed;
+        background-color: transparent;
+      }
+    }
+  }
+}
+
+// TablePage Dropdown Popper
+.v-tablepage-tool-dropdown-popper {
+  @extend .popper-common;
+
+  .el-dropdown-menu {
+    padding: calc(4 * 100vh / var(--design-h)) 0;
+
+    .el-dropdown-menu__item {
+      font-size: calc(13 * 100vw / var(--design-w));
+      height: auto;
+      line-height: 1.4;
+      padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+      color: #333333;
+
+      &:hover {
+        background-color: #f5f8fc;
+        color: var(--el-color-primary);
+      }
+
+      &.is-disabled {
+        color: #c0c4cc;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+// ============================================================
+// Tooltip Popper
+// ============================================================
+
+.el-popper[role='tooltip'] {
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: calc(13 * 100vw / var(--design-w));
+  padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+  border-radius: calc(4 * 100vw / var(--design-w));
+
+  [class*='-arrow'] {
+    border-top-color: rgba(0, 0, 0, 0.85);
+  }
+}
+
+// ============================================================
+// Popover Popper
+// ============================================================
+
+.el-popper.is-light {
+  background: #fff;
+  border: 1px solid var(--el-border-color-lighter);
+  border-radius: calc(6 * 100vw / var(--design-w));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  [class*='-arrow'] {
+    border-top-color: #fff;
+  }
+}
+
+// ============================================================
+// Tree / 树形结构的弹出框
+// ============================================================
+
+.el-tree-popper {
+  .el-select-popper-common();
+}
+
+// ============================================================
+// Cascader 级联选择器弹出框
+// ============================================================
+
+.el-cascader__popper {
+  .el-select-popper-common();
+
+  .el-cascader-menu {
+    width: auto;
+    min-width: calc(160 * 100vw / var(--design-w));
+  }
+
+  .el-cascader-menu__item {
+    font-size: calc(13 * 100vw / var(--design-w));
+    height: auto;
+    line-height: 1.4;
+    padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+
+    &:hover {
+      background-color: #f5f8fc;
+    }
+
+    &.in-active-path {
+      color: var(--el-color-primary);
+      font-weight: 500;
+    }
+  }
+}
+
+// ============================================================
+// ColorPicker 拾色器弹出框
+// ============================================================
+
+.el-color-picker__popper {
+  border-radius: calc(6 * 100vw / var(--design-w));
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+// ============================================================
+// Loading 加载层样式
+// ============================================================
+
+.el-loading-mask {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.el-loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .spinner {
+    width: calc(40 * 100vw / var(--design-w));
+    height: calc(40 * 100vw / var(--design-w));
+  }
+}
+
+// ============================================================
+// Overlay 遮罩层样式（模态框背景）
+// ============================================================
+
+.v-modal {
+  background-color: rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,354 @@
+.yield-board {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+}
+
+.yield-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.yield-kpi {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 193, 255, 0.28);
+  background: linear-gradient(135deg, rgba(12, 72, 150, 0.55), rgba(6, 38, 88, 0.65));
+  box-shadow: inset 0 0 20px rgba(34, 145, 255, 0.12);
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    background: rgba(58, 166, 255, 0.2);
+    color: #55d6ff;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: 14px;
+    color: #b8dcff;
+    margin-bottom: 4px;
+  }
+
+  &__value {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+
+    small {
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(200, 230, 255, 0.75);
+      margin-left: 4px;
+    }
+  }
+
+  &--month .yield-kpi__icon {
+    background: rgba(93, 255, 176, 0.15);
+    color: #5dffb0;
+  }
+
+  &--year .yield-kpi__icon {
+    background: rgba(255, 179, 71, 0.18);
+    color: #ffb347;
+  }
+}
+
+.yield-mid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+.yield-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.yield-wash-panel,
+.yield-gangue-panel,
+.yield-product-panel,
+.yield-share-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.yield-gangue-panel {
+  flex: 0 0 auto;
+}
+
+.yield-wash {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 12px 4px;
+  text-align: center;
+
+  &__visual {
+    width: 120px;
+    height: 88px;
+    border-radius: 12px;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(58, 166, 255, 0.25), transparent 60%),
+      linear-gradient(180deg, rgba(8, 52, 110, 0.6), rgba(4, 28, 68, 0.85));
+    border: 1px solid rgba(120, 193, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    box-shadow: 0 0 24px rgba(58, 166, 255, 0.2);
+  }
+
+  &__value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+
+    small {
+      font-size: 16px;
+      color: rgba(200, 230, 255, 0.7);
+      margin-left: 4px;
+    }
+  }
+
+  &__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  &__meta-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(8, 52, 110, 0.45);
+    border: 1px solid rgba(120, 193, 255, 0.2);
+
+    .label {
+      font-size: 12px;
+      color: #8ecfff;
+      margin-bottom: 4px;
+    }
+
+    .value {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    &.ok .value {
+      color: #5dffb0;
+    }
+  }
+}
+
+.yield-product-cards {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.yield-product-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(120, 193, 255, 0.22);
+  background: rgba(8, 52, 110, 0.4);
+
+  &__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  &__stats {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: #b8dcff;
+
+    b {
+      color: #fff;
+      font-size: 16px;
+      margin-left: 4px;
+    }
+  }
+
+  &--lump {
+    border-color: rgba(58, 166, 255, 0.45);
+    background: linear-gradient(90deg, rgba(26, 111, 212, 0.35), rgba(8, 52, 110, 0.35));
+
+    .yield-product-card__icon {
+      background: rgba(58, 166, 255, 0.25);
+      color: #55d6ff;
+    }
+  }
+
+  &--slime {
+    border-color: rgba(93, 255, 176, 0.35);
+    background: linear-gradient(90deg, rgba(45, 160, 120, 0.28), rgba(8, 52, 110, 0.35));
+
+    .yield-product-card__icon {
+      background: rgba(93, 255, 176, 0.18);
+      color: #5dffb0;
+    }
+  }
+}
+
+.yield-chart {
+  flex: 1;
+  min-height: 180px;
+  width: 100%;
+
+  &--trend {
+    min-height: 200px;
+    height: 200px;
+  }
+}
+
+.yield-product-cards--2 {
+  flex: 0 0 auto;
+}
+
+.yield-eff-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 8px 4px 0;
+  font-size: 12px;
+  color: #b8dcff;
+  border-top: 1px solid rgba(120, 193, 255, 0.15);
+  margin-top: 8px;
+
+  b {
+    color: #fff;
+    font-size: 14px;
+    margin-left: 4px;
+  }
+}
+
+.yield-gangue {
+  padding: 4px 8px 8px;
+
+  &__hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 10px;
+
+    .label {
+      font-size: 12px;
+      color: #8ecfff;
+    }
+
+    .value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffb347;
+      line-height: 1.1;
+
+      small {
+        font-size: 14px;
+        color: rgba(255, 200, 150, 0.75);
+        margin-left: 4px;
+      }
+    }
+  }
+
+  &__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  &__meta-item {
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(120, 80, 20, 0.18);
+    border: 1px solid rgba(255, 179, 71, 0.25);
+
+    .label {
+      font-size: 11px;
+      color: rgba(255, 200, 150, 0.85);
+      margin-bottom: 4px;
+    }
+
+    .value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+
+      &.warn {
+        color: #ffb347;
+      }
+
+      &.sub {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      small {
+        font-size: 12px;
+        margin-left: 2px;
+        color: rgba(255, 200, 150, 0.7);
+      }
+    }
+  }
+}
+
+.yield-trend-panel {
+  flex: 0 0 240px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}

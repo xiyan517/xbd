@@ -1,0 +1,478 @@
+:root {
+  /* 设计稿参考尺寸：水平用 vw，垂直用 vh */
+  --design-w: 1920;
+  --design-h: 1080;
+
+  /* 项目默认主题：深蓝背景 + 霓虹蓝主色，参考生产看板大屏配色 */
+  --el-color-primary: #5172dc;
+
+  /* left menu start */
+  --left-menu-max-width-artboard: 216;
+  --left-menu-max-width: calc(var(--left-menu-max-width-artboard) * 100vw / var(--design-w));
+
+  --left-menu-min-width-artboard: 54;
+  --left-menu-min-width: calc(var(--left-menu-min-width-artboard) * 100vw / var(--design-w));
+
+  --left-menu-height-artboard: 48;
+  --left-menu-height: calc(var(--left-menu-height-artboard) * 100vh / var(--design-h));
+
+  /* 左侧菜单背景 */
+  --left-menu-bg-color: #cbe3ff;
+
+  --left-menu-bg-light-color: #cbe3ff;
+
+  --left-menu-bg-active-color: #eaf4ff;
+
+  --left-menu-text-color: #8fd5ff;
+
+  --left-menu-text-active-color: #fff;
+
+  --left-menu-collapse-bg-active-color: #e9f3fe;
+
+  --el-menu-base-level-padding-artboard: 18;
+  --el-menu-base-level-padding: calc(var(--el-menu-base-level-padding-artboard) * 100vw / var(--design-w));
+
+  /* 左侧菜单文字与图标共用字号 */
+  --left-menu-font-size-artboard: 13;
+  --left-menu-font-size: calc(var(--left-menu-font-size-artboard) * 100vw / var(--design-w));
+  /* left menu end */
+
+  /* logo start */
+  --logo-height-artboard: 46;
+  --logo-height: calc(var(--logo-height-artboard) * 100vh / var(--design-h));
+
+  --logo-img-classic-width-artboard: 50;
+  --logo-img-classic-width: calc(var(--logo-img-classic-width-artboard) * 100vw / var(--design-w));
+  --logo-img-classic-height-artboard: 28;
+  --logo-img-classic-height: calc(var(--logo-img-classic-height-artboard) * 100vh / var(--design-h));
+
+  --logo-title-classic-width-artboard: 108;
+  --logo-title-classic-width: calc(var(--logo-title-classic-width-artboard) * 100vw / var(--design-w));
+  --logo-title-classic-font-size-artboard: 18;
+  --logo-title-classic-font-size: calc(var(--logo-title-classic-font-size-artboard) * 100vw / var(--design-w));
+  --logo-title-classic-line-height-artboard: 27;
+  --logo-title-classic-line-height: calc(var(--logo-title-classic-line-height-artboard) * 100vh / var(--design-h));
+
+  --logo-title-top-font-size-artboard: 16;
+  --logo-title-top-font-size: calc(var(--logo-title-top-font-size-artboard) * 100vw / var(--design-w));
+
+  --logo-title-text-color: #fff;
+  /* logo end */
+
+  /* 登录页左上角品牌 */
+  --login-brand-font-size-artboard: 25;
+  --login-brand-font-size: calc(var(--login-brand-font-size-artboard) * 100vw / var(--design-w));
+  --login-brand-logo-size-artboard: 32;
+  --login-brand-logo-size: calc(var(--login-brand-logo-size-artboard) * 100vh / var(--design-h));
+  --login-brand-top-artboard: 64;
+  --login-brand-top: calc(var(--login-brand-top-artboard) * 100vh / var(--design-h));
+  --login-brand-left-artboard: 96;
+  --login-brand-left: calc(var(--login-brand-left-artboard) * 100vw / var(--design-w));
+  --login-brand-icon-title-gap-artboard: 2;
+  --login-brand-icon-title-gap: calc(var(--login-brand-icon-title-gap-artboard) * 100vw / var(--design-w));
+
+  --login-footer-font-size-artboard: 16;
+  --login-footer-font-size: calc(var(--login-footer-font-size-artboard) * 100vw / var(--design-w));
+  --login-footer-line-height-artboard: 48;
+  --login-footer-line-height: calc(var(--login-footer-line-height-artboard) * 100vh / var(--design-h));
+
+  /* 登录表单卡片 */
+  --login-panel-width-artboard: 500;
+  --login-panel-width: calc(var(--login-panel-width-artboard) * 100vw / var(--design-w));
+  --login-panel-padding-artboard: 20;
+  --login-panel-padding: calc(var(--login-panel-padding-artboard) * 100vw / var(--design-w));
+  --login-panel-radius-artboard: 15;
+  --login-panel-radius: calc(var(--login-panel-radius-artboard) * 100vw / var(--design-w));
+  --login-panel-offset-right-artboard: 140;
+  --login-panel-offset-right: calc(var(--login-panel-offset-right-artboard) * 100vw / var(--design-w));
+  --login-panel-title-font-size-artboard: 24;
+  --login-panel-title-font-size: calc(var(--login-panel-title-font-size-artboard) * 100vw / var(--design-w));
+  --login-panel-title-line-height-artboard: 90;
+  --login-panel-title-line-height: calc(var(--login-panel-title-line-height-artboard) * 100vh / var(--design-h));
+  --login-panel-label-font-size-artboard: 18;
+  --login-panel-label-font-size: calc(var(--login-panel-label-font-size-artboard) * 100vw / var(--design-w));
+  --login-panel-form-font-size-artboard: 16;
+  --login-panel-form-font-size: calc(var(--login-panel-form-font-size-artboard) * 100vw / var(--design-w));
+  --login-panel-remember-font-size-artboard: 15;
+  --login-panel-remember-font-size: calc(var(--login-panel-remember-font-size-artboard) * 100vw / var(--design-w));
+  --login-panel-icon-size-artboard: 20;
+  --login-panel-icon-size: calc(var(--login-panel-icon-size-artboard) * 100vw / var(--design-w));
+  --login-panel-input-height-artboard: 44;
+  --login-panel-input-height: calc(
+    var(--login-panel-input-height-artboard) * 1.2 * 100vh / var(--design-h)
+  );
+  --login-panel-input-radius-artboard: 8;
+  --login-panel-input-radius: calc(var(--login-panel-input-radius-artboard) * 100vw / var(--design-w));
+  --login-panel-field-gap-artboard: 8;
+  --login-panel-field-gap: calc(var(--login-panel-field-gap-artboard) * 100vh / var(--design-h));
+  --login-panel-checkbox-size-artboard: 16;
+  --login-panel-checkbox-size: calc(var(--login-panel-checkbox-size-artboard) * 100vw / var(--design-w));
+  --login-panel-field-offset-artboard: 140;
+  --login-panel-field-offset: calc(var(--login-panel-field-offset-artboard) * 100vw / var(--design-w));
+  --login-panel-btn-width-artboard: 300;
+  --login-panel-btn-width: calc(var(--login-panel-btn-width-artboard) * 100vw / var(--design-w));
+  --login-panel-btn-height-artboard: 48;
+  --login-panel-btn-height: calc(var(--login-panel-btn-height-artboard) * 100vh / var(--design-h));
+  --login-panel-btn-font-size-artboard: 16;
+  --login-panel-btn-font-size: calc(var(--login-panel-btn-font-size-artboard) * 100vw / var(--design-w));
+  --login-panel-btn-margin-left-artboard: 40;
+  --login-panel-btn-margin-left: calc(var(--login-panel-btn-margin-left-artboard) * 100vw / var(--design-w));
+  --login-panel-submit-margin-top-artboard: 32;
+  --login-panel-submit-margin-top: calc(var(--login-panel-submit-margin-top-artboard) * 100vh / var(--design-h));
+
+  /* header start */
+  --top-header-bg-color: #ffffff;
+  --top-tool-border-color: #ffffff;
+  --top-header-text-color: #e6f7ff;
+
+  --top-header-hover-color: #ffffff;
+
+  --top-tool-height-artboard: 46;
+  --top-tool-height: calc(var(--top-tool-height-artboard) * 100vh / var(--design-h));
+
+  --top-tool-p-x: 0;
+
+  /* 顶栏工具区：字号与图标（稿面 px × vw/vh） */
+  --tool-header-font-size-artboard: 12;
+  --tool-header-font-size: calc(var(--tool-header-font-size-artboard) * 100vw / var(--design-w));
+  --tool-header-dropdown-font-size-artboard: 14;
+  --tool-header-dropdown-font-size: calc(var(--tool-header-dropdown-font-size-artboard) * 100vw / var(--design-w));
+  --tool-header-collapse-icon-size-artboard: 18;
+  --tool-header-collapse-icon-size: calc(var(--tool-header-collapse-icon-size-artboard) * 100vw / var(--design-w));
+  --tool-header-collapse-padding-x-artboard: 12;
+  --tool-header-collapse-padding-x: calc(var(--tool-header-collapse-padding-x-artboard) * 100vw / var(--design-w));
+  --tool-header-collapse-padding-left-artboard: 10;
+  --tool-header-collapse-padding-left: calc(
+    var(--tool-header-collapse-padding-left-artboard) * 100vw / var(--design-w)
+  );
+  --tool-header-screenfull-icon-width-artboard: 16;
+  --tool-header-screenfull-icon-width: calc(
+    var(--tool-header-screenfull-icon-width-artboard) * 100vw / var(--design-w)
+  );
+  --tool-header-screenfull-icon-height-artboard: 15;
+  --tool-header-screenfull-icon-height: calc(
+    var(--tool-header-screenfull-icon-height-artboard) * 100vh / var(--design-h)
+  );
+  --tool-header-warning-icon-size-artboard: 19;
+  --tool-header-warning-icon-size: calc(var(--tool-header-warning-icon-size-artboard) * 100vw / var(--design-w));
+  --tool-header-avatar-size-artboard: 20;
+  --tool-header-avatar-size: calc(var(--tool-header-avatar-size-artboard) * 100vh / var(--design-h));
+  --tool-header-avatar-name-gap-artboard: 5;
+  --tool-header-avatar-name-gap: calc(var(--tool-header-avatar-name-gap-artboard) * 100vw / var(--design-w));
+
+  --tags-view-height-artboard: 40;
+  --tags-view-height: calc(var(--tags-view-height-artboard) * 100vh / var(--design-h));
+
+  --tags-view-tab-width-artboard: 138;
+  --tags-view-tab-width: calc(var(--tags-view-tab-width-artboard) * 100vw / var(--design-w));
+
+  --tags-view-tab-radius-artboard: 6;
+  --tags-view-tab-radius: calc(var(--tags-view-tab-radius-artboard) * 100vw / var(--design-w));
+
+  --tags-view-font-size-artboard: 13;
+  --tags-view-font-size: calc(var(--tags-view-font-size-artboard) * 100vw / var(--design-w));
+  --tags-view-close-icon-size-artboard: 12;
+  --tags-view-close-icon-size: calc(var(--tags-view-close-icon-size-artboard) * 100vw / var(--design-w));
+  --tags-view-tool-icon-size-artboard: 14;
+  --tags-view-tool-icon-size: calc(var(--tags-view-tool-icon-size-artboard) * 100vw / var(--design-w));
+
+  /* 标签栏 */
+  --tags-view-bg-color: #fff;
+  --tags-view-tab-bar-color: #a6ccff;
+  --tags-view-tab-inactive-bg: #ffffff;
+  --tags-view-tab-inactive-text: #8a939e;
+  --tags-view-tab-inactive-close: #c5cad3;
+  --tags-view-tab-active-bg: linear-gradient(180deg, #ddeeff 0%, #a3cbff 100%);
+  --tags-view-tab-active-text: #2c3e50;
+  --tags-view-tab-active-close: #6b7280;
+
+  /* 顶部面包屑 */
+  --breadcrumb-font-family: 'Source Han Sans CN', 'Source Han Sans SC', 'Noto Sans SC', sans-serif;
+  --breadcrumb-font-size-artboard: 14;
+  --breadcrumb-font-size: calc(var(--breadcrumb-font-size-artboard) * 100vw / var(--design-w));
+  --breadcrumb-icon-size-artboard: 14;
+  --breadcrumb-icon-size: calc(var(--breadcrumb-icon-size-artboard) * 100vw / var(--design-w));
+  --breadcrumb-icon-gap-artboard: 5;
+  --breadcrumb-icon-gap: calc(var(--breadcrumb-icon-gap-artboard) * 100vw / var(--design-w));
+  --breadcrumb-font-weight: 400;
+  --breadcrumb-line-height-artboard: 27;
+  --breadcrumb-line-height: calc(var(--breadcrumb-line-height-artboard) * 100vh / var(--design-h));
+  --breadcrumb-parent-label-color: rgba(255, 255, 255, 0.58);
+  --breadcrumb-parent-hover-color: rgba(255, 255, 255, 0.75);
+  --breadcrumb-current-label-color: #ffffff;
+  --breadcrumb-separator-muted-color: rgba(255, 255, 255, 0.5);
+
+  /*
+   * 顶栏右侧水平：稿面 px × 100vw / --design-w
+   */
+  --tool-header-design-w: var(--design-w);
+  --tool-header-design-fs-to-bell-gap-artboard-px: 0;
+  --tool-header-warning-bell-x-measure-adjust-artboard-px: 18;
+  --tool-header-adjacent-tools-gap-artboard-px: calc(
+    var(--tool-header-design-fs-to-bell-gap-artboard-px) + var(--tool-header-warning-bell-x-measure-adjust-artboard-px)
+  );
+  --tool-header-bell-to-user-extra-artboard-px: 0;
+  --tool-header-right-nudge-artboard-px: -30;
+
+  /* header end */
+
+  /* tab menu start */
+  --tab-menu-max-width-artboard: 80;
+  --tab-menu-max-width: calc(var(--tab-menu-max-width-artboard) * 100vw / var(--design-w));
+
+  --tab-menu-min-width-artboard: 30;
+  --tab-menu-min-width: calc(var(--tab-menu-min-width-artboard) * 100vw / var(--design-w));
+
+  --tab-menu-collapse-height-artboard: 36;
+  --tab-menu-collapse-height: calc(var(--tab-menu-collapse-height-artboard) * 100vh / var(--design-h));
+  /* tab menu end */
+
+  --app-content-padding-artboard: 20;
+  --app-content-padding: calc(var(--app-content-padding-artboard) * 100vw / var(--design-w));
+
+  /* 主内容区可用高度：视口 − 顶栏 − 标签栏（标签关闭时 --tags-view-height 为 0） */
+  --app-page-fill-height: calc(100vh - var(--top-tool-height) - var(--tags-view-height));
+
+  /* 页面卡片标题（多页共用） */
+  --app-page-title-font-size-artboard: 16;
+  --app-page-title-font-size: calc(var(--app-page-title-font-size-artboard) * 100vw / var(--design-w));
+  --app-page-title-margin-bottom-artboard: 10;
+  --app-page-title-margin-bottom: calc(
+    var(--app-page-title-margin-bottom-artboard) * 100vh / var(--design-h)
+  );
+
+  /* 内容区块标题（多页共用） */
+  --app-section-title-font-size-artboard: 14;
+  --app-section-title-font-size: calc(
+    var(--app-section-title-font-size-artboard) * 100vw / var(--design-w)
+  );
+  --app-section-title-margin-bottom-artboard: 12;
+  --app-section-title-margin-bottom: calc(
+    var(--app-section-title-margin-bottom-artboard) * 100vh / var(--design-h)
+  );
+  --app-section-title-padding-y-artboard: 5;
+  --app-section-title-padding-y: calc(
+    var(--app-section-title-padding-y-artboard) * 100vh / var(--design-h)
+  );
+  --app-section-title-accent-width-artboard: 4;
+  --app-section-title-accent-width: calc(
+    var(--app-section-title-accent-width-artboard) * 100vw / var(--design-w)
+  );
+  --app-section-title-dot-size-artboard: 6;
+  --app-section-title-dot-size: calc(
+    var(--app-section-title-dot-size-artboard) * 100vw / var(--design-w)
+  );
+  --app-section-title-dot-color: var(--el-color-success);
+  --app-section-title-padding-left-artboard: 14;
+  --app-section-title-padding-left: calc(
+    var(--app-section-title-padding-left-artboard) * 100vw / var(--design-w)
+  );
+  --app-section-title-font-weight: 600;
+  --app-section-title-color: #333;
+  --app-text-color-primary: #333333;
+  --app-text-color-secondary: #666666;
+  --app-text-color-muted: #999999;
+  --app-scrollbar-size: 8px;
+  --app-scrollbar-radius: 999px;
+  --app-scrollbar-track-color: transparent;
+  --app-scrollbar-thumb-color: rgba(24, 144, 255, 0.28);
+  --app-scrollbar-thumb-hover-color: rgba(24, 144, 255, 0.42);
+  --app-scrollbar-thumb-active-color: rgba(24, 144, 255, 0.58);
+  --app-dialog-radius: calc(8 * 100vw / var(--design-w));
+  --app-dialog-min-radius-px: 6px;
+  --app-dialog-header-height: calc(54 * 100vh / var(--design-h));
+  --app-dialog-font-size: calc(13 * 100vw / var(--design-w));
+  --app-dialog-title-font-size: calc(16 * 100vw / var(--design-w));
+  --app-dialog-body-padding-x: calc(20 * 100vw / var(--design-w));
+  --app-dialog-body-padding-y: calc(12 * 100vh / var(--design-h));
+  --app-dialog-footer-padding-x: calc(20 * 100vw / var(--design-w));
+  --app-dialog-footer-padding-y: calc(10 * 100vh / var(--design-h));
+  --app-dialog-form-item-gap: calc(14 * 100vh / var(--design-h));
+  --app-dialog-row-gutter: calc(20 * 100vw / var(--design-w));
+  --app-dialog-footer-btn-gap: calc(10 * 100vw / var(--design-w));
+  --app-dialog-content-gap: calc(12 * 100vh / var(--design-h));
+  --app-dialog-content-radius: calc(6 * 100vw / var(--design-w));
+  --app-dialog-muted-bg-color: #f5f8fc;
+  --app-dialog-muted-border-color: #e8eaec;
+  --app-dialog-bg-color: #ffffff;
+  --app-dialog-title-color: #333333;
+  --app-dialog-text-color: #333333;
+  --app-dialog-border-color: #e8eaec;
+  --app-dialog-footer-bg-color: #ffffff;
+  --app-dialog-header-icon-color: #666666;
+  --app-dialog-header-icon-hover-bg: var(--el-color-primary-light-9);
+  --app-dialog-box-shadow: 0 calc(12 * 100vh / var(--design-h)) calc(32 * 100vw / var(--design-w)) rgba(13, 121, 243, 0.14);
+
+  /* 列表表格（交接看板等，参考来煤列表样式） */
+  --app-list-table-header-bg: #f0f2f5;
+  --app-list-table-row-bg: #fff;
+  --app-list-table-row-stripe-bg: #f5f8fc;
+  --app-list-table-row-hover-bg: #eef4ff;
+  --app-list-table-border-color: #e8eaec;
+  --app-list-table-text-color: #333333;
+  --app-list-table-link-color: #1890ff;
+  --app-list-table-cell-padding-y-artboard: 10;
+  --app-list-table-cell-padding-y: calc(
+    var(--app-list-table-cell-padding-y-artboard) * 100vh / var(--design-h)
+  );
+  --app-list-table-cell-padding-x-artboard: 8;
+  --app-list-table-cell-padding-x: calc(
+    var(--app-list-table-cell-padding-x-artboard) * 100vw / var(--design-w)
+  );
+
+  /* 页面筛选栏 / 表单控件（多页共用，稿面 px × vw/vh） */
+  --app-filter-bar-padding-y-artboard: 6;
+  --app-filter-bar-padding-y: calc(var(--app-filter-bar-padding-y-artboard) * 100vh / var(--design-h));
+  --app-filter-bar-padding-x-artboard: 8;
+  --app-filter-bar-padding-x: calc(var(--app-filter-bar-padding-x-artboard) * 100vw / var(--design-w));
+  --app-filter-bar-radius-artboard: 4;
+  --app-filter-bar-radius: calc(var(--app-filter-bar-radius-artboard) * 100vw / var(--design-w));
+  --app-filter-bar-margin-bottom-artboard: 6;
+  --app-filter-bar-margin-bottom: calc(
+    var(--app-filter-bar-margin-bottom-artboard) * 100vh / var(--design-h)
+  );
+  --app-filter-bar-item-gap-artboard: 16;
+  --app-filter-bar-item-gap: calc(var(--app-filter-bar-item-gap-artboard) * 100vw / var(--design-w));
+
+  --app-filter-label-font-size-artboard: 14;
+  --app-filter-label-font-size: calc(var(--app-filter-label-font-size-artboard) * 100vw / var(--design-w));
+  --app-filter-label-line-height-artboard: 22;
+  --app-filter-label-line-height: calc(
+    var(--app-filter-label-line-height-artboard) * 100vh / var(--design-h)
+  );
+  --app-filter-label-padding-right-artboard: 8;
+  --app-filter-label-padding-right: calc(
+    var(--app-filter-label-padding-right-artboard) * 100vw / var(--design-w)
+  );
+
+  --app-filter-control-font-size-artboard: 14;
+  --app-filter-control-font-size: calc(
+    var(--app-filter-control-font-size-artboard) * 100vw / var(--design-w)
+  );
+  --app-filter-control-height-artboard: 35;
+  --app-filter-control-height: calc(
+    var(--app-filter-control-height-artboard) * 100vh / var(--design-h)
+  );
+  --app-filter-control-min-height-px: 31;
+
+  --app-filter-date-width-artboard: 147;
+  --app-filter-date-width: calc(var(--app-filter-date-width-artboard) * 100vw / var(--design-w));
+
+  /* SearchBox 默认控件宽度（稿面 px × vw） */
+  --app-searchbox-input-width-artboard: 180;
+  --app-searchbox-input-width: calc(
+    var(--app-searchbox-input-width-artboard) * 100vw / var(--design-w)
+  );
+  --app-searchbox-daterange-width-artboard: 280;
+  --app-searchbox-daterange-width: calc(
+    var(--app-searchbox-daterange-width-artboard) * 100vw / var(--design-w)
+  );
+  --app-searchbox-item-gap-artboard: 8;
+  --app-searchbox-item-gap: calc(var(--app-searchbox-item-gap-artboard) * 100vw / var(--design-w));
+  --app-searchbox-label-color: #333333;
+  --app-searchbox-tags-text-max-width-artboard: 80;
+  --app-searchbox-tags-text-max-width: calc(
+    var(--app-searchbox-tags-text-max-width-artboard) * 100vw / var(--design-w)
+  );
+
+  --app-filter-radio-gap-artboard: 16;
+  --app-filter-radio-gap: calc(var(--app-filter-radio-gap-artboard) * 100vw / var(--design-w));
+
+  /* 表单按钮（多页共用，与筛选栏控件同尺度） */
+  --app-control-btn-height: var(--app-filter-control-height);
+  --app-control-btn-font-size: var(--app-filter-control-font-size);
+  --app-control-btn-padding-x-artboard: 18;
+  --app-control-btn-padding-x: calc(var(--app-control-btn-padding-x-artboard) * 100vw / var(--design-w));
+  --app-control-btn-padding-y-artboard: 6;
+  --app-control-btn-padding-y: calc(var(--app-control-btn-padding-y-artboard) * 100vh / var(--design-h));
+  --app-control-btn-gap-artboard: 8;
+  --app-control-btn-gap: calc(var(--app-control-btn-gap-artboard) * 100vw / var(--design-w));
+  --app-control-btn-icon-size-artboard: 16;
+  --app-control-btn-icon-size: calc(var(--app-control-btn-icon-size-artboard) * 100vw / var(--design-w));
+  --app-control-btn-min-height-px: var(--app-filter-control-min-height-px);
+  --app-table-tool-btn-font-size: calc(13 * 100vw / var(--design-w));
+  --app-table-tool-btn-color: var(--app-list-table-link-color);
+  --app-table-tool-btn-gap: calc(8 * 100vw / var(--design-w));
+  --app-table-tool-btn-padding-x: calc(8 * 100vw / var(--design-w));
+  --app-table-tool-btn-padding-y: calc(4 * 100vh / var(--design-h));
+
+  /* 表单输入框（多页共用） */
+  --app-control-input-height: var(--app-filter-control-height);
+  --app-control-input-font-size: var(--app-filter-control-font-size);
+  --app-control-input-min-height-px: var(--app-filter-control-min-height-px);
+  --app-control-input-padding-x-artboard: 12;
+  --app-control-input-padding-x: calc(var(--app-control-input-padding-x-artboard) * 100vw / var(--design-w));
+  --app-control-input-padding-y-artboard: 8;
+  --app-control-input-padding-y: calc(var(--app-control-input-padding-y-artboard) * 100vh / var(--design-h));
+  --app-control-input-icon-size-artboard: 16;
+  --app-control-input-icon-size: calc(var(--app-control-input-icon-size-artboard) * 100vw / var(--design-w));
+  --app-control-input-number-btn-size-artboard: 16;
+  --app-control-input-number-btn-size: calc(
+    var(--app-control-input-number-btn-size-artboard) * 100vw / var(--design-w)
+  );
+  --app-control-textarea-min-height-artboard: 55;
+  --app-control-textarea-min-height: calc(
+    var(--app-control-textarea-min-height-artboard) * 100vh / var(--design-h)
+  );
+
+  /* 交接页（班组长 / 供配电等，看板与筛选栏同尺度） */
+  --hrb-font-size: var(--app-filter-control-font-size);
+  --hrb-line-height: var(--app-filter-label-line-height);
+
+  /* 交接编辑弹窗（略大于看板） */
+  --hrb-dialog-font-size-artboard: 16;
+  --hrb-dialog-font-size: calc(var(--hrb-dialog-font-size-artboard) * 100vw / var(--design-w));
+  --hrb-dialog-line-height-artboard: 24;
+  --hrb-dialog-line-height: calc(var(--hrb-dialog-line-height-artboard) * 100vh / var(--design-h));
+  --hrb-dialog-input-height-artboard: 40;
+  --hrb-dialog-input-height: calc(var(--hrb-dialog-input-height-artboard) * 100vh / var(--design-h));
+  --hrb-dialog-input-min-height-px: 34px;
+  --hrb-dialog-input-padding-x-artboard: 14;
+  --hrb-dialog-input-padding-x: calc(var(--hrb-dialog-input-padding-x-artboard) * 100vw / var(--design-w));
+  --hrb-dialog-input-padding-y-artboard: 10;
+  --hrb-dialog-input-padding-y: calc(var(--hrb-dialog-input-padding-y-artboard) * 100vh / var(--design-h));
+  --hrb-dialog-textarea-min-height-artboard: 100;
+  --hrb-dialog-textarea-min-height: calc(
+    var(--hrb-dialog-textarea-min-height-artboard) * 100vh / var(--design-h)
+  );
+  --hrb-dialog-entry-textarea-min-height-artboard: 140;
+  --hrb-dialog-entry-textarea-min-height: calc(
+    var(--hrb-dialog-entry-textarea-min-height-artboard) * 100vh / var(--design-h)
+  );
+
+  /* 视频监控页 */
+  --camera-page-search-icon-size-artboard: 16;
+  --camera-page-search-icon-size: calc(var(--camera-page-search-icon-size-artboard) * 100vw / var(--design-w));
+  --camera-page-aside-width-artboard: 220;
+  --camera-page-aside-width: calc(var(--camera-page-aside-width-artboard) * 100vw / var(--design-w));
+  --camera-page-body-gap-artboard: 12;
+  --camera-page-body-gap: calc(var(--camera-page-body-gap-artboard) * 100vw / var(--design-w));
+  --camera-page-panel-padding-artboard: 12;
+  --camera-page-panel-padding: calc(var(--camera-page-panel-padding-artboard) * 100vw / var(--design-w));
+  --camera-page-panel-radius-artboard: 6;
+  --camera-page-panel-radius: calc(var(--camera-page-panel-radius-artboard) * 100vw / var(--design-w));
+
+  --app-content-bg-color: #f2f2f6;
+
+  --app-view-bg-color: linear-gradient(180deg, #a8cdff 0%, #e8f1fe 10%);
+
+  --app-frame-shadow-y-artboard: 8;
+  --app-frame-shadow-blur-artboard: 20;
+  --app-frame-box-shadow: 0
+    calc(var(--app-frame-shadow-y-artboard) * 100vh / var(--design-h))
+    calc(var(--app-frame-shadow-blur-artboard) * 100vw / var(--design-w))
+    0 rgba(13, 121, 243, 0.05);
+
+  --app-footer-height-artboard: 50;
+  --app-footer-height: calc(var(--app-footer-height-artboard) * 100vh / var(--design-h));
+
+  --transition-time-02: 0.2s;
+
+  --layout-border-color: #ffff;
+}
+
+.dark {
+  --app-content-bg-color: var(--el-bg-color);
+  --app-view-bg-color: var(--el-bg-color);
+  --app-frame-box-shadow: none;
+}

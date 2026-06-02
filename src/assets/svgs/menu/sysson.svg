@@ -1,0 +1,13 @@
+<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame" clip-path="url(#clip0_4359_2033)">
+<rect id="Rectangle 1027" x="0.6" y="0.6" width="12.8" height="9.8" rx="1.4" stroke="#333333" stroke-width="1.2"/>
+<line id="Line 14" x1="1.6" y1="13.4" x2="12.4" y2="13.4" stroke="#333333" stroke-width="1.2" stroke-linecap="round"/>
+<path id="Rectangle 1028" d="M5.72754 6H4.72754C4.4514 6 4.22754 5.77614 4.22754 5.5V3.5C4.22754 3.22386 4.4514 3 4.72754 3H6.72754C7.00368 3 7.22754 3.22386 7.22754 3.5V4.5" stroke="#016AE2" stroke-width="1.2"/>
+<rect id="Rectangle 1029" x="6.24707" y="4.83594" width="3" height="3" rx="0.5" stroke="#016AE2" stroke-width="1.2"/>
+</g>
+<defs>
+<clipPath id="clip0_4359_2033">
+<rect width="14" height="14" fill="white"/>
+</clipPath>
+</defs>
+</svg>

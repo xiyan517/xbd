@@ -1,0 +1,14 @@
+# 单包项目：声明工作区根目录（pnpm 10+ 要求 packages 非空）
+packages:
+  - '.'
+
+allowBuilds:
+  '@vue-office/docx': true
+  '@vue-office/excel': true
+  '@vue-office/pdf': true
+  '@vue-office/pptx': true
+  core-js: true
+  es5-ext: true
+  esbuild: true
+  protobufjs: true
+  vue-demi: true

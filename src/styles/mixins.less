@@ -1,0 +1,177 @@
+// ============================================================
+// 项目通用样式混入函数
+// ============================================================
+
+// 响应式尺寸计算工具函数
+// 基于设计稿尺寸 1920x1080 的相对计算
+.size-by-design(@size; @type: vw) {
+  @value: ~'calc(@{size} * 100@{type} / var(--design-@{type}))';
+}
+
+// ============================================================
+// 表单相关混入
+// ============================================================
+
+// 统一的表单 Item 布局
+.form-item-common() {
+  display: flex;
+  align-items: center;
+  margin-bottom: calc(14 * 100vh / var(--design-h));
+  margin-right: 0;
+}
+
+// 统一的表单标签样式
+.form-label-common(@font-size: var(--app-control-input-font-size); @color: #333333) {
+  font-size: @font-size;
+  font-weight: 400;
+  line-height: 1.4;
+  color: @color;
+  padding-right: calc(8 * 100vw / var(--design-w));
+}
+
+// 统一的表单内容区域样式
+.form-content-common() {
+  flex: 1;
+  min-width: 0;
+}
+
+// 统一的表单输入框包装器样式
+.form-input-wrapper-common(@height: var(--app-control-input-height); @min-height: var(--app-control-input-min-height-px); @padding-y: var(--app-control-input-padding-y); @padding-x: var(--app-control-input-padding-x); @font-size: var(--app-control-input-font-size)) {
+  min-height: max(@min-height, @height);
+  padding: @padding-y @padding-x;
+  font-size: @font-size;
+  border-radius: var(--app-filter-bar-radius);
+  box-sizing: border-box;
+}
+
+// ============================================================
+// 按钮相关混入
+// ============================================================
+
+// 统一的按钮基础样式（用于 ElementPlus el-button）
+.btn-common() {
+  --el-button-size: max(var(--app-control-btn-min-height-px), var(--app-control-btn-height));
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(var(--app-control-btn-min-height-px), var(--app-control-btn-height)) !important;
+  height: auto !important;
+  padding: var(--app-control-btn-padding-y) var(--app-control-btn-padding-x) !important;
+  font-size: var(--app-control-btn-font-size);
+  line-height: 1.4;
+  border-radius: var(--app-filter-bar-radius);
+  margin: 0;
+}
+
+// 统一的方形图标按钮样式
+.btn-icon-square() {
+  --btn-size: max(var(--app-control-btn-min-height-px), var(--app-control-btn-height));
+  --btn-inset: calc(4 * 100vw / var(--design-w));
+
+  box-sizing: border-box;
+  width: var(--btn-size) !important;
+  height: var(--btn-size) !important;
+  min-width: var(--btn-size) !important;
+  padding: var(--btn-inset) !important;
+  border-radius: var(--app-filter-bar-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.4;
+
+  :deep(.el-icon) {
+    margin: 0;
+    font-size: var(--app-control-btn-icon-size);
+  }
+}
+
+// ============================================================
+// 布局相关混入
+// ============================================================
+
+// 弹性布局 - 间隔
+.flex-gap(@gap) {
+  display: flex;
+  gap: @gap;
+}
+
+// 居中布局
+.center-flex() {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 文本过长截断
+.text-truncate() {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// 多行文本截断
+.text-truncate-multi(@line: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: @line;
+  overflow: hidden;
+  word-break: break-all;
+}
+
+// ============================================================
+// 颜色相关混入
+// ============================================================
+
+// 文本颜色状态混入
+.text-color(@color; @hover-color: null) {
+  color: @color;
+
+  @if (@hover-color) {
+    &:hover {
+      color: @hover-color;
+    }
+  }
+}
+
+// 背景色混入（支持透明度混合）
+.bg-color(@color; @opacity: 100%) {
+  background-color: color-mix(in srgb, @color @opacity, transparent);
+}
+
+// ============================================================
+// 选择器下拉框样式混入
+// ============================================================
+
+// 统一的 Select 下拉项样式
+.select-dropdown-common() {
+  border-radius: calc(6 * 100vw / var(--design-w));
+
+  .el-select-dropdown__list {
+    padding: calc(4 * 100vh / var(--design-h)) 0;
+  }
+
+  .el-select-dropdown__item {
+    font-size: calc(13 * 100vw / var(--design-w));
+    line-height: 1.4;
+    padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+    color: #333333;
+
+    &.is-selected {
+      color: var(--el-color-primary);
+      font-weight: 500;
+      background-color: #eef4ff;
+    }
+
+    &.is-disabled {
+      color: #c0c4cc;
+      cursor: not-allowed;
+      background-color: transparent;
+    }
+
+    &.hover:not(.is-disabled),
+    &:hover:not(.is-disabled) {
+      background-color: #f5f8fc;
+    }
+  }
+}

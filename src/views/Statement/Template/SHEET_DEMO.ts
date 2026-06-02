@@ -1,0 +1,81 @@
+export const  SheetData = {
+    id: 'workbook-01',
+    // locale: UniverCore.LocaleType.ZH_CN,
+    name: 'universheet',
+    sheetOrder: ['sheet-01', 'sheet-02', 'sheet-03'],
+    // appVersion: '3.0.0-alpha',
+    sheets: {
+      'sheet-01': {
+        // type: UniverCore.SheetTypes.GRID,
+        id: 'sheet-01',
+        cellData: {
+          0: {
+            0: {
+              v: '采集单',
+            },
+          },
+          1: {
+            0: { v: '序号' },
+            1: { v: '日期' },
+            2: { v: '物料名称' },
+            3: { v: '型号规格' },
+            4: { v: '数量' },
+            5: { v: '备注' },
+          },
+          2: {
+            0: { v: '' },
+            1: { v: '' },
+            2: { v: '' },
+            3: { v: '' },
+            4: { v: '' },
+            5: { v: '' },
+          },
+        },
+        mergeData: [
+          {
+            startRow: 0,
+            startColumn: 0,
+            endRow: 0,
+            endColumn: 5,
+          },
+        ],
+        name: 'sheet1',
+        // tabColor: 'red',
+        // hidden: UniverCore.BooleanNumber.FALSE,
+        rowCount: 1000,
+        columnCount: 20,
+        zoomRatio: 1,
+        scrollTop: 0,
+        scrollLeft: 0,
+        defaultColumnWidth: 93,
+        defaultRowHeight: 27,
+        status: 1,
+        showGridlines: 1,
+        hideRow: [],
+        hideColumn: [],
+        rowHeader: {
+          width: 46,
+          // hidden: UniverCore.BooleanNumber.FALSE,
+        },
+        columnHeader: {
+          height: 20,
+          // hidden: UniverCore.BooleanNumber.FALSE,
+        },
+        selections: ['A3'],
+        // rightToLeft: UniverCore.BooleanNumber.FALSE,
+        pluginMeta: {},
+      },
+      'sheet-02': {
+        // type: UniverCore.SheetTypes.GRID,
+        id: 'sheet-02',
+        name: 'sheet2',
+        cellData: {},
+      },
+      'sheet-03': {
+        // type: UniverCore.SheetTypes.GRID,
+        id: 'sheet-03',
+        name: 'sheet3',
+        cellData: {},
+      },
+    },
+  }

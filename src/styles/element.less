@@ -1,0 +1,552 @@
+// ============================================================
+// Element Plus 组件全局样式重写
+// 消除重复的组件样式定义，统一管理所有 Element 相关样式
+// ============================================================
+
+@import './mixins.less';
+
+// ============================================================
+// Select / Input 基础样式
+// ============================================================
+
+// 通用的下拉框项样式混入
+.el-select-popper-item-common() {
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: max(32px, calc(36 * 100vh / var(--design-h)));
+  font-size: calc(13 * 100vw / var(--design-w));
+  line-height: 1.5;
+  padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w))
+    calc(10 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+  color: #333333;
+
+  &.is-selected {
+    color: var(--el-color-primary);
+    font-weight: 500;
+    background-color: #eef4ff;
+  }
+
+  &.is-disabled {
+    color: #c0c4cc;
+    cursor: not-allowed;
+    background-color: transparent;
+  }
+
+  &.hover:not(.is-disabled),
+  &:hover:not(.is-disabled) {
+    background-color: #f5f8fc;
+  }
+}
+
+// 通用的 Select 下拉框容器样式混入
+.el-select-popper-common() {
+  border-radius: calc(6 * 100vw / var(--design-w));
+
+  .el-select-dropdown__list {
+    padding: calc(4 * 100vh / var(--design-h)) 0 calc(6 * 100vh / var(--design-h));
+  }
+
+  .el-select-dropdown__item {
+    .el-select-popper-item-common();
+  }
+
+  .el-select-dropdown__empty {
+    font-size: calc(13 * 100vw / var(--design-w));
+    line-height: 1.5;
+    padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w))
+      calc(10 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+  }
+}
+
+// 通用的 Input/Select 包装器样式混入
+.el-input-select-wrapper-common(@height: var(--app-control-input-height); @min-height: var(--app-control-input-min-height-px); @padding-y: var(--app-control-input-padding-y); @padding-x: var(--app-control-input-padding-x); @font-size: var(--app-control-input-font-size)) {
+  min-height: max(@min-height, @height);
+  padding: @padding-y @padding-x;
+  font-size: @font-size;
+  border-radius: var(--app-filter-bar-radius);
+  box-sizing: border-box;
+  box-shadow: 0 0 0 1px var(--el-border-color) inset;
+
+  &.is-focused {
+    box-shadow: 0 0 0 1px var(--el-color-primary) inset;
+  }
+}
+
+// 应用级 Input/DatePicker wrapper，供 SearchBox、交接班等筛选控件复用
+.el-control-input-wrapper(@height: var(--app-control-input-height); @min-height: var(--app-control-input-min-height-px); @padding-y: var(--app-control-input-padding-y); @padding-x: var(--app-control-input-padding-x)) {
+  min-height: max(@min-height, @height);
+  padding: @padding-y @padding-x;
+  box-sizing: border-box;
+}
+
+.el-control-input-inner(@font-size: var(--app-control-input-font-size)) {
+  font-size: @font-size;
+  height: auto;
+  line-height: 1.4;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.el-control-input-icons(@size: var(--app-control-input-icon-size)) {
+  .el-input__prefix,
+  .el-input__suffix {
+    .el-input-icon-common(@size);
+  }
+}
+
+.el-control-button() {
+  --el-button-size: max(var(--app-control-btn-min-height-px), var(--app-control-btn-height));
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(var(--app-control-btn-min-height-px), var(--app-control-btn-height)) !important;
+  height: auto !important;
+  padding: var(--app-control-btn-padding-y) var(--app-control-btn-padding-x) !important;
+  font-size: var(--app-control-btn-font-size);
+  line-height: 1.4;
+
+  .el-icon {
+    font-size: var(--app-control-btn-icon-size);
+    margin-right: calc(2 * 100vw / var(--design-w));
+  }
+}
+
+// ============================================================
+// Date Picker 下拉框样式
+// ============================================================
+
+// 日期选择器下拉框混入
+.el-date-picker-popper-common() {
+  border-radius: calc(6 * 100vw / var(--design-w));
+}
+
+// ============================================================
+// Table 列表基础样式
+// ============================================================
+
+.app-list-table() {
+  width: 100%;
+  max-width: 100%;
+
+  :deep(.el-table) {
+    background-color: transparent;
+    --el-table-border-color: transparent;
+    --el-table-header-bg-color: var(--app-list-table-header-bg);
+    --el-table-row-hover-bg-color: var(--app-list-table-row-hover-bg);
+    --el-table-tr-bg-color: var(--app-list-table-row-bg);
+  }
+
+  :deep(.el-table__inner-wrapper::before),
+  :deep(.el-table--border::before),
+  :deep(.el-table--border::after),
+  :deep(.el-table__border-left-patch),
+  :deep(.el-table__border-bottom-patch) {
+    display: none;
+  }
+
+  :deep(.el-table__header-wrapper .el-table__cell),
+  :deep(.el-table__body .el-table__cell),
+  :deep(.el-table__footer-wrapper .el-table__cell) {
+    border: none !important;
+  }
+
+  :deep(.el-table__header-wrapper .el-table__cell) {
+    background-color: var(--app-list-table-header-bg) !important;
+    color: var(--app-list-table-text-color, #333333) !important;
+    font-weight: var(--app-section-title-font-weight);
+    font-size: var(--app-filter-control-font-size);
+    padding: var(--app-list-table-cell-padding-y) var(--app-list-table-cell-padding-x);
+  }
+
+  :deep(.el-table__body .el-table__cell),
+  :deep(.el-table__footer-wrapper .el-table__cell) {
+    color: var(--app-list-table-text-color, #333333) !important;
+    font-size: var(--app-filter-control-font-size);
+    padding: var(--app-list-table-cell-padding-y) var(--app-list-table-cell-padding-x);
+    background-color: var(--app-list-table-row-bg) !important;
+  }
+
+  :deep(.el-table__body tr.el-table__row:nth-child(even) > .el-table__cell) {
+    background-color: var(--app-list-table-row-stripe-bg) !important;
+  }
+
+  :deep(.el-table__body tr.el-table__row:hover > .el-table__cell) {
+    background-color: var(--app-list-table-row-hover-bg) !important;
+  }
+
+  :deep(.el-table__body tr.warning-row > .el-table__cell) {
+    background-color: var(--el-color-warning-light-9) !important;
+  }
+
+  :deep(.el-table__body tr.success-row > .el-table__cell) {
+    background-color: var(--el-color-success-light-9) !important;
+  }
+}
+
+// ============================================================
+// 表格内单元格组件样式
+// ============================================================
+
+// 表格 Tag 样式混入
+.table-cell-tag-common() {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: max(18px, calc(20 * 100vh / var(--design-h)));
+  padding: calc(2 * 100vh / var(--design-h)) calc(8 * 100vw / var(--design-w));
+  font-size: max(11px, calc(12 * 100vw / var(--design-w)));
+  line-height: 1.2;
+  border-radius: calc(4 * 100vw / var(--design-w));
+  border-width: 1px;
+  border-style: solid;
+  white-space: nowrap;
+  vertical-align: middle;
+
+  :deep(.el-tag__content) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+}
+
+// 表格 Switch 样式混入
+.table-cell-switch-common(@core-h: 22px; @core-w: 40px; @action-size: 18px) {
+  height: @core-h;
+  line-height: @core-h;
+  vertical-align: middle;
+
+  .el-switch__core {
+    min-width: @core-w;
+    width: @core-w;
+    height: @core-h;
+    border-radius: calc(@core-h / 2);
+  }
+
+  .el-switch__action {
+    width: @action-size;
+    height: @action-size;
+  }
+
+  &.is-checked .el-switch__action {
+    left: calc(100% - @action-size - 2px);
+  }
+}
+
+// 表格 Slider 样式混入
+.table-cell-slider-common() {
+  :deep(.el-slider) {
+    width: 100%;
+  }
+}
+
+// ============================================================
+// Button 文本按钮状态样式
+// ============================================================
+
+// 文本按钮状态混入（用于工具栏按钮）
+.el-button-text-state(@color) {
+  color: @color;
+
+  &:hover:not(.is-disabled),
+  &:focus:not(.is-disabled) {
+    color: color-mix(in srgb, @color 85%, #000);
+  }
+
+  &.is-disabled {
+    color: var(--el-text-color-disabled);
+  }
+}
+
+.el-table-tool-cell(@gap: var(--app-table-tool-btn-gap)) {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: @gap;
+}
+
+.el-table-tool-button(
+  @font-size: var(--app-table-tool-btn-font-size);
+  @padding-y: var(--app-table-tool-btn-padding-y);
+  @padding-x: var(--app-table-tool-btn-padding-x);
+  @color: var(--app-table-tool-btn-color)
+) {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: unset;
+  height: auto;
+  min-height: unset;
+  padding: @padding-y @padding-x !important;
+  font-size: @font-size;
+  line-height: 1.4;
+  vertical-align: middle;
+  .el-button-text-state(@color);
+
+  .el-icon,
+  span {
+    font-size: @font-size;
+  }
+
+  .el-icon + span {
+    margin-left: calc(2 * 100vw / var(--design-w));
+  }
+}
+
+// ============================================================
+// Input Icon 样式
+// ============================================================
+
+// Input 前/后图标样式混入
+.el-input-icon-common(@size: var(--app-control-input-icon-size)) {
+  font-size: @size;
+
+  .el-icon,
+  svg {
+    width: 1em;
+    height: 1em;
+    font-size: @size;
+  }
+}
+
+// ============================================================
+// Popover / Tooltip 样式
+// ============================================================
+
+// Popover 容器基础样式
+.el-popover-common() {
+  background: #fff;
+  border-radius: calc(6 * 100vw / var(--design-w));
+}
+
+// ============================================================
+// Pagination 样式
+// ============================================================
+
+// 分页器样式混入
+.el-pagination-common(@item-height: 28px; @font-size: calc(13 * 100vw / var(--design-w))) {
+  .el-pagination__total,
+  .el-pagination__jump,
+  .el-select__wrapper,
+  .el-select__selected-item,
+  .el-pager li {
+    font-size: @font-size;
+  }
+
+  .el-pagination button {
+    min-width: @item-height;
+    height: @item-height;
+  }
+}
+
+// ============================================================
+// Dialog 对话框样式
+// ============================================================
+
+// Dialog 标题
+.el-dialog-common() {
+  :deep(.el-dialog) {
+    font-size: var(--app-dialog-font-size);
+    line-height: 1.4;
+    color: var(--app-dialog-text-color);
+    background-color: var(--app-dialog-bg-color);
+    border: 1px solid var(--app-dialog-border-color);
+    border-radius: max(var(--app-dialog-min-radius-px), var(--app-dialog-radius));
+    box-shadow: var(--app-dialog-box-shadow);
+    overflow: hidden;
+    --el-font-size-base: var(--app-dialog-font-size);
+    --el-form-label-font-size: var(--app-dialog-font-size);
+  }
+
+  :deep(.el-dialog__header) {
+    padding: var(--app-dialog-body-padding-y) var(--app-dialog-body-padding-x);
+    border-bottom: 1px solid var(--app-dialog-border-color);
+    color: var(--app-dialog-title-color);
+  }
+
+  :deep(.el-dialog__body) {
+    padding: var(--app-dialog-body-padding-y) var(--app-dialog-body-padding-x);
+    color: var(--app-dialog-text-color);
+  }
+
+  :deep(.el-dialog__footer) {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--app-dialog-footer-btn-gap);
+    padding: var(--app-dialog-footer-padding-y) var(--app-dialog-footer-padding-x);
+    border-top: 1px solid var(--app-dialog-border-color);
+
+    .el-button {
+      .el-control-button();
+    }
+  }
+}
+
+// ============================================================
+// Drawer 抽屉样式
+// ============================================================
+
+// Drawer 抽屉框容器样式
+.el-drawer-common() {
+  :deep(.el-drawer__header) {
+    padding: calc(16 * 100vh / var(--design-h)) calc(20 * 100vw / var(--design-w));
+    border-bottom: 1px solid var(--el-border-color-lighter);
+  }
+
+  :deep(.el-drawer__body) {
+    padding: calc(20 * 100vh / var(--design-h)) calc(20 * 100vw / var(--design-w));
+  }
+}
+
+// ============================================================
+// Form 表单 Element 样式
+// ============================================================
+
+// Form Item 公用样式
+.el-form-item-common() {
+  :deep(.el-form-item) {
+    display: flex;
+    align-items: center;
+    margin-bottom: calc(14 * 100vh / var(--design-h));
+    margin-right: 0;
+  }
+
+  :deep(.el-form-item__label) {
+    font-size: var(--app-control-input-font-size);
+    font-weight: 400;
+    line-height: 1.4;
+    color: #333333;
+    padding-right: calc(8 * 100vw / var(--design-w));
+  }
+
+  :deep(.el-form-item__content) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  :deep(.el-input),
+  :deep(.el-select),
+  :deep(.el-date-editor),
+  :deep(.el-input-number) {
+    width: 100%;
+  }
+
+  :deep(.el-input__wrapper),
+  :deep(.el-select__wrapper) {
+    .el-input-select-wrapper-common();
+  }
+
+  :deep(.el-date-editor.el-input) {
+    height: max(var(--app-control-input-min-height-px), var(--app-control-input-height));
+
+    .el-input__wrapper {
+      height: 100%;
+    }
+  }
+}
+
+// ============================================================
+// Checkbox & Radio 样式
+// ============================================================
+
+// Checkbox 公用样式
+.el-checkbox-common() {
+  :deep(.el-checkbox) {
+    height: auto;
+    line-height: 1.4;
+  }
+
+  :deep(.el-checkbox__label) {
+    font-size: var(--app-control-input-font-size);
+    color: #333333;
+  }
+}
+
+// Radio 公用样式
+.el-radio-common() {
+  :deep(.el-radio) {
+    height: auto;
+    line-height: 1.4;
+  }
+
+  :deep(.el-radio__label) {
+    font-size: var(--app-control-input-font-size);
+    color: #333333;
+  }
+}
+
+// ============================================================
+// Dropdown 下拉菜单样式
+// ============================================================
+
+// Dropdown 下拉菜单公用样式
+.el-dropdown-common() {
+  border-radius: calc(6 * 100vw / var(--design-w));
+
+  :deep(.el-dropdown-menu__item) {
+    font-size: calc(13 * 100vw / var(--design-w));
+    height: auto;
+    line-height: 1.5;
+    padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+  }
+
+  :deep(.el-dropdown-menu__item:hover) {
+    background-color: #f5f8fc;
+  }
+}
+
+// ============================================================
+// Tabs 标签页样式
+// ============================================================
+
+// Tabs 公用样式
+.el-tabs-common() {
+  :deep(.el-tabs__nav-wrap) {
+    border-bottom: 1px solid var(--el-border-color-lighter);
+  }
+
+  :deep(.el-tabs__item) {
+    font-size: var(--app-control-input-font-size);
+    height: auto;
+    padding: calc(8 * 100vh / var(--design-h)) calc(12 * 100vw / var(--design-w));
+    line-height: 1.4;
+  }
+
+  :deep(.el-tabs__item.is-active) {
+    color: var(--el-color-primary);
+    font-weight: 500;
+  }
+}
+
+// ============================================================
+// Message Box 消息框样式
+// ============================================================
+
+// MessageBox 公用样式
+.el-message-box-common() {
+  :deep(.el-message-box__header) {
+    padding: calc(16 * 100vh / var(--design-h)) calc(20 * 100vw / var(--design-w));
+  }
+
+  :deep(.el-message-box__content) {
+    padding: calc(10 * 100vh / var(--design-h)) calc(20 * 100vw / var(--design-w));
+  }
+
+  :deep(.el-message-box__btns) {
+    padding: calc(10 * 100vh / var(--design-h)) calc(20 * 100vw / var(--design-w));
+    text-align: right;
+  }
+}
+
+// ============================================================
+// Alert 警告框样式
+// ============================================================
+
+// Alert 公用样式
+.el-alert-common() {
+  :deep(.el-alert__content) {
+    font-size: var(--app-control-input-font-size);
+  }
+}

@@ -1,0 +1,37 @@
+// 设备运行分析（ProductSBFX）统一字号 — 在 .equipment-operation-analysis 上调用 .sbfx-typography-vars()
+
+.sbfx-typography-vars() {
+  --sbfx-font-page-title: max(16px, calc(18 * 100vw / var(--design-w)));
+  --sbfx-font-desc: max(12px, calc(13 * 100vw / var(--design-w)));
+  --sbfx-font-section: max(14px, calc(15 * 100vw / var(--design-w)));
+  --sbfx-font-section-icon: max(15px, calc(16 * 100vw / var(--design-w)));
+  --sbfx-font-panel: max(13px, calc(14 * 100vw / var(--design-w)));
+  --sbfx-font-body: max(13px, calc(14 * 100vw / var(--design-w)));
+  --sbfx-font-caption: max(12px, calc(12 * 100vw / var(--design-w)));
+  --sbfx-font-kpi-value: max(18px, calc(20 * 100vw / var(--design-w)));
+  --sbfx-font-kpi-label: max(12px, calc(13 * 100vw / var(--design-w)));
+  --sbfx-font-kpi-hint: max(11px, calc(12 * 100vw / var(--design-w)));
+  --sbfx-font-metric-value: max(20px, calc(22 * 100vw / var(--design-w)));
+  --sbfx-font-metric-label: max(12px, calc(12 * 100vw / var(--design-w)));
+  --sbfx-font-chart: 12px;
+}
+
+/** TablePage 列表区字号 */
+.sbfx-tablepage-typography() {
+  :deep(.v-tablepage) {
+    font-size: var(--sbfx-font-body);
+  }
+
+  :deep(.v-tablepage__table .el-table) {
+    font-size: var(--sbfx-font-body);
+  }
+
+  :deep(.v-tablepage__pagination),
+  :deep(.el-pagination) {
+    font-size: var(--sbfx-font-caption);
+  }
+
+  :deep(.el-empty__description) {
+    font-size: var(--sbfx-font-caption);
+  }
+}
